@@ -1,7 +1,7 @@
 url=https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
 if "$dry"; then
   echo "Install Google Chrome Stable from $url"
-elif ! dpkg-query -W -f='${Status}' google-chrome-stable 2>/dev/null | grep -qx 'install ok installed'; then
+else
   (
     tmp=$(mktemp -d)
     trap 'rm -rf -- "$tmp"' EXIT

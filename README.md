@@ -3,13 +3,13 @@
 Designed for a fresh Ubuntu 24.04 LTS workstation with sudo and the Ubuntu Universe repository enabled. Download or clone this project, open its directory and run as your normal user.
 
 ```bash
-git clone https://github.com/alirezaRaisSattari/init-ubuntu-for-JS-dev.git
-cd init-ubuntu-for-JS-dev
+git clone https://github.com/alirezaRaisSattari/my-customized-ubuntu-setup.git
+cd my-customized-ubuntu-setup
 bash install.sh --dry-run
 bash install.sh
 ```
 
-Run from an amd64 Ubuntu GNOME desktop. The default installs development tools, Node.js LTS with npm, CopyQ and Chrome. A preview prints commands without checking package availability. The real run refreshes APT and approves package installs automatically.
+Run from an amd64 Ubuntu GNOME desktop. The default installs development tools, Node.js LTS with npm, CopyQ and Chrome. A preview prints commands without checking package availability. Run ./install.sh as your regular user in a terminal. It requests sudo only for missing system packages, including Chrome. It refreshes APT before installing missing repository packages and approves installs automatically.
 
 ## Choose what to install
 

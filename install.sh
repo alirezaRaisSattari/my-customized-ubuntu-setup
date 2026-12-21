@@ -47,6 +47,27 @@ if ! "$dry"; then
     exit 1
   fi
 fi
+is_installed() {
+  [[ $(dpkg-query -W -f='${db:Status-Status}' "$1" 2>/dev/null) == installed ]]
+}
+
+if ! "$dry"; then
+  missing=()
+  for package in "${packages[@]}"; do
+    if ! is_installed "$package"; then missing+=("$package"); fi
+  done
+  packages=("${missing[@]}")
+  if [[ ${setup_chrome:-} ]] && is_installed google-chrome-stable; then
+    unset setup_chrome
+  fi
+  if (( ${#packages[@]} )) || [[ ${setup_chrome:-} ]]; then
+    if ! sudo -v; then
+      echo 'Installing missing system packages requires sudo. Run ./install.sh as your regular user in an interactive terminal.' >&2
+      exit 1
+    fi
+  fi
+fi
+
 if (( ${#packages[@]} )); then
   run sudo apt-get update
   run sudo apt-get install -y --no-remove "${packages[@]}"
