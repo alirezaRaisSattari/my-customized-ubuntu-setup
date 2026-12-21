@@ -1,0 +1,1 @@
+packages+=(docker.io docker-compose-v2)

@@ -1,0 +1,9 @@
+build-essential
+ca-certificates
+curl
+git
+jq
+ripgrep
+unzip
+zip
+zsh

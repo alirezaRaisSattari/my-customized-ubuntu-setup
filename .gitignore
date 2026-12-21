@@ -1,0 +1,12 @@
+.env*
+*.pem
+*.key
+*.p12
+id_*
+.ssh/
+.aws/
+.npmrc
+.git-credentials
+secrets/
+local/
+*.local
